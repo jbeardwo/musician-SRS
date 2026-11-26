@@ -75,6 +75,9 @@ func (c *Card) EvaluateMastery(r Rating) {
 			if c.ChallengeAgainCount == 3 {
 				c.Tempo -= 2
 				c.ChallengeAgainCount = 0
+				c.Interval = 1
+				c.EaseFactor = 2.5
+				c.RepetitionsCount = 0
 			}
 		case Hard:
 		case Good, Easy:
@@ -135,6 +138,9 @@ func (c *Card) EvaluateMastery(r Rating) {
 				c.MasteryStage = Challenge
 				c.ChallengeAgainCount = 0
 				c.MasteryStageTimeStarted.Time = time.Now()
+				c.Interval = 1
+				c.EaseFactor = 2.5
+				c.RepetitionsCount = 0
 			}
 		}
 
