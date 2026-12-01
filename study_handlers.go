@@ -62,9 +62,9 @@ func (cfg *apiConfig) nextCardHandler(w http.ResponseWriter, r *http.Request) {
 func (cfg *apiConfig) evaluateHandler(w http.ResponseWriter, r *http.Request) {
 
 	type parameters struct {
-		DeckID uuid.UUID    `json:"deck_id"`
-		CardID uuid.UUID    `json:"card_id"`
-		Rating study.Rating `json:"rating"`
+		DeckID uuid.UUID     `json:"deck_id"`
+		CardID uuid.UUID     `json:"card_id"`
+		Rating *study.Rating `json:"rating"`
 	}
 
 	decoder := json.NewDecoder(r.Body)
@@ -74,7 +74,11 @@ func (cfg *apiConfig) evaluateHandler(w http.ResponseWriter, r *http.Request) {
 		respondWithError(w, http.StatusBadRequest, "Invalid JSON body")
 		return
 	}
-
+	if params.Rating == nil || *params.Rating < study.Again || *params.Rating > study.Easy {
+		respondWithError(w, http.StatusBadRequest, "Invalid rating")
+		return
+	}
+	rating := *params.Rating
 	dbDeck, err := cfg.db.GetDeckById(r.Context(), params.DeckID)
 	if err != nil {
 		respondWithError(w, http.StatusBadRequest, "Invalid deck ID")
@@ -91,11 +95,6 @@ func (cfg *apiConfig) evaluateHandler(w http.ResponseWriter, r *http.Request) {
 
 	if card.DeckID != deck.ID {
 		respondWithError(w, http.StatusBadRequest, "Card does not belong to deck")
-		return
-	}
-	rating := params.Rating
-	if params.Rating < study.Again || params.Rating > study.Easy {
-		respondWithError(w, http.StatusBadRequest, "Invalid rating")
 		return
 	}
 	card.EvaluateCard(rating)
