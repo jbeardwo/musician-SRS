@@ -107,6 +107,10 @@ The UI supports:
 
 [![Study](docs/screenshots/study.png)](docs/screenshots/study.png)
 
+#### Card creation
+
+[![Card creation](docs/screenshots/createcard.png)](docs/screenshots/createcard.png)
+
 ### Bulk card generation
 
 Entering a large number of similar music cards manually gets old very quickly, so the card creation page can generate combinations from templates.
