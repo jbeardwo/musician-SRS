@@ -55,6 +55,10 @@ func (c *Card) EvaluateCard(r Rating) {
 		c.RepetitionsCount += 1
 	case Good:
 		c.Interval = int32(math.Round(float64(c.Interval) * c.EaseFactor))
+		//keep interval from being stuck at 1 with min EaseFactor and repeated Goods
+		if c.Interval < 2 {
+			c.Interval = 2
+		}
 		c.RepetitionsCount += 1
 	case Easy:
 		c.Interval = int32(math.Round(float64(c.Interval) * c.EaseFactor * 1.3))
@@ -106,6 +110,7 @@ func (c *Card) EvaluateMastery(r Rating) {
 				Valid: true,
 			}
 		case Hard:
+			//reset the timer for this stage
 			if c.MasteryStageTimeStarted.Valid && time.Since(c.MasteryStageTimeStarted.Time) >= 8*time.Hour {
 				c.MasteryStageTimeStarted = sql.NullTime{
 					Time:  time.Now(),
