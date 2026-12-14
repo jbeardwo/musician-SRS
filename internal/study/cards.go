@@ -76,7 +76,7 @@ func (c *Card) EvaluateMastery(r Rating) {
 		switch r {
 		case Again:
 			c.ChallengeAgainCount++
-			if c.ChallengeAgainCount == 3 {
+			if c.ChallengeAgainCount >= 3 {
 				c.Tempo -= 2
 				c.ChallengeAgainCount = 0
 				c.Interval = 1
