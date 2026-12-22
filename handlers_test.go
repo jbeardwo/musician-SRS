@@ -16,7 +16,7 @@ func TestBadJSONRejected(t *testing.T) {
 		handler   http.HandlerFunc
 		wantError string
 	}{
-		{name: "newDeck", handler: cfg.newDeckHandler, wantError: "Invalid JSON body"},
+		{name: "newDeck", handler: cfg.newDeckHandler, wantError: "Invalid JSON brody"},
 		{name: "updateDeck", handler: cfg.updateDeckHandler, wantError: "Invalid JSON body"},
 		{name: "newCard", handler: cfg.newCardHandler, wantError: "Invalid JSON body"},
 		{name: "updateCard", handler: cfg.updateCardHandler, wantError: "Invalid JSON body"},
