@@ -1,5 +1,6 @@
 # Musician's SeRiouS Practice Tool
 
+![badge](https://github.com/jbeardwo/musician-SRS/actions/workflows/ci.yml/badge.svg)
 **Musician SRS**: a spaced repetition system for instrument practice, with tempo and long-term mastery tracking.
 
 ## Description
